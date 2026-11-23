@@ -20,7 +20,7 @@ CHUNKS_FILE = "sebi_chunks.jsonl"
 #   BAAI/bge-base-en-v1.5   768-dim, ~440MB  (default)
 #   BAAI/bge-small-en-v1.5  384-dim, ~130MB  (lighter, still good)
 #   all-MiniLM-L6-v2        384-dim, ~90MB   (original, weakest)
-EMBED_MODEL = "BAAI/bge-base-en-v1.5"
+EMBED_MODEL = "models/bge-sebi/final"
 
 # Cross-encoder used to rerank the shortlist. It reads the query and the
 # passage together rather than comparing two independent vectors, which
