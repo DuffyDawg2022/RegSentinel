@@ -42,7 +42,7 @@ You need Python 3.10+ and [Ollama](https://ollama.com).
 
 Google may say it cannot scan the file for viruses. Click **Download anyway**. Unzip it, and copy everything inside it into the project folder, next to `sebi_api.py`. You should then see `chroma_db`, `bm25_index.pkl` and `sebi_chunks.jsonl` (and a `models` folder, if the zip has one) in the same place as the `.py` files.
 
-**3. Check the search model.** Open `sebi_config.py` and look at the `EMBED_MODEL` line. It must be the model the index was built with. If it is wrong, the app still runs but searches badly and shows no error.
+**3. Check the search model.** Open `sebi_config.py`. The `EMBED_MODEL` line must say `models/bge-sebi/final`. This is the fine-tuned model that came in the knowledge-base zip, so the `models` folder must sit next to `sebi_api.py`. If it says something else, the app still runs but searches badly and shows no error.
 
 **4. Install the packages and the AI model.**
 
