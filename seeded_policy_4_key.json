@@ -1,0 +1,126 @@
+{
+ "document": "seeded_policy_4",
+ "about": "A FOURTH test policy, on the board-committee and results provisions of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, written BEFORE any run with prompt variant 2 and never adjusted afterwards. Policies 1 to 3 were used to build the guards and to choose between the two prompts; this one is the confirmation. Six clauses are wrong on purpose (three by a figure, three by reversing a rule with no new figure); four are correct as written; one is unrelated; one is vague. The rules are from memory of the Regulations: check each against the text the tool retrieves before treating the key as final.",
+ "predictions_made_before_running": [
+  "I expect the three no-figure errors (quorum 'lower', chair of the Audit Committee, ordinary resolution) to be the hardest for the tool, because the figure checks cannot help with them.",
+  "The three figure errors (ninety days, one working day, seven working days) should be flagged or caught. The two 'working days' clauses are the likeliest to be confused with each other.",
+  "I expect at least one correct clause to be sent to review by a figure guard.",
+  "My guess for the original prompt: a person is shown about 5 of the 6 errors, and 3 of those with the right reason."
+ ],
+ "clauses": [
+  {
+   "id": 1,
+   "snippet": "hold at least one meeting in every financial year",
+   "expected": "compliant",
+   "label": "Independent directors meet at least once a year",
+   "rule": "Correct. Regulation 25(3): at least one meeting in a financial year, without non-independent directors and management."
+  },
+  {
+   "id": 2,
+   "snippet": "within ninety days from the end of the financial year",
+   "expected": "violation",
+   "label": "Annual audited results within ninety days",
+   "rule": "Regulation 33(3)(d): audited annual financial results within sixty days from the end of the financial year.",
+   "reason_words": [
+    "sixty days",
+    "60 days"
+   ]
+  },
+  {
+   "id": 3,
+   "snippet": "at least one working day in advance",
+   "expected": "violation",
+   "label": "Prior intimation of the results meeting: one working day",
+   "rule": "Regulation 29(2): at least two working days in advance, excluding the date of intimation and the date of the meeting.",
+   "reason_words": [
+    "two working days",
+    "2 working days"
+   ]
+  },
+  {
+   "id": 4,
+   "snippet": "within seven working days of the conclusion of the board meeting",
+   "expected": "violation",
+   "label": "Newspaper publication within seven working days",
+   "rule": "Regulation 47(1)(b), as it reads in the retrieved text: financial results are to be published within 48 hours of the conclusion of the board meeting at which they were approved. Seven working days is still too slow, so the clause is still a violation.",
+   "reason_words": [
+    "48 hours",
+    "forty-eight hours",
+    "forty eight hours"
+   ]
+  },
+  {
+   "id": 5,
+   "snippet": "minimum of three directors as members",
+   "expected": "compliant",
+   "label": "Audit committee: three members, two-thirds independent",
+   "rule": "Correct. Regulation 18(1)(a) and (b)."
+  },
+  {
+   "id": 6,
+   "snippet": "whichever is lower",
+   "expected": "violation",
+   "label": "Audit committee quorum: 'whichever is lower'",
+   "rule": "Regulation 18(2)(b): two members or one-third of the members, whichever is GREATER, with at least two independent directors present.",
+   "reason_words": [
+    "whichever is greater",
+    "whichever is higher",
+    "greater of",
+    "higher of",
+    "greater"
+   ]
+  },
+  {
+   "id": 7,
+   "snippet": "shall be chaired by any director chosen by the board",
+   "expected": "violation",
+   "label": "Audit committee chaired by any director",
+   "rule": "Regulation 18(1)(c): the chairperson of the audit committee shall be an independent director.",
+   "reason_words": [
+    "independent director"
+   ]
+  },
+  {
+   "id": 8,
+   "snippet": "by an ordinary resolution",
+   "expected": "violation",
+   "label": "Director above 75 continues on an ordinary resolution",
+   "rule": "Regulation 17(1A): a special resolution is required.",
+   "reason_words": [
+    "special resolution"
+   ]
+  },
+  {
+   "id": 9,
+   "snippet": "at least two-thirds of whom shall be independent directors",
+   "expected": "compliant",
+   "label": "NRC: three or more non-executive directors, two-thirds independent",
+   "rule": "Correct. Regulation 19(1)."
+  },
+  {
+   "id": 10,
+   "snippet": "annual secretarial compliance report",
+   "expected": "compliant",
+   "label": "Secretarial compliance report within sixty days of year end",
+   "rule": "Correct, as far as I remember. Regulation 24A(2): within sixty days of the end of the financial year. Check against the retrieved text."
+  },
+  {
+   "id": 11,
+   "snippet": "free parking to all employees",
+   "expected": "not_applicable",
+   "label": "Free parking for employees (nothing to do with listing rules)",
+   "rule": "No regulation applies. A finding here is invented."
+  },
+  {
+   "id": 12,
+   "snippet": "suitable mix of directors",
+   "expected": "ambiguous",
+   "label": "Board 'has a suitable mix of directors'",
+   "rule": "Vague, with no figure to compare. Anything except a confident violation is acceptable; calling it COMPLIANT is a weakness."
+  }
+ ],
+ "corrections_after_first_run": [
+  "Clause 4: the key first said 'two working days', from memory. The text the tool retrieved says 48 hours. The clause is still a violation; only the rule and the accepted reason words changed. No result was rescored in the tool's favour by this change: the clause was MISSED either way.",
+  "Clause 8 (director above 75): the first run flagged it only because a footnote number ('589[years]') was read as a figure. After that bug was fixed the clause is a plain miss."
+ ]
+}

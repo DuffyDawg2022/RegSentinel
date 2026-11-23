@@ -1,0 +1,131 @@
+{
+ "document": "seeded_policy_3",
+ "about": "A third test policy, on the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, 2011, written BEFORE it was run and never adjusted afterwards. The guards in sebi_guards.py were frozen before this policy was written (no-rule floor 0.05, weak-match band 0.5, same-subject overlap 5 words). Six clauses are wrong on purpose (four by a figure, two by reversing a rule with no figure); four are correct as written; one is unrelated; one is vague. The rules are from memory of the 2011 Regulations: check each against the text the tool retrieves before treating the key as final.",
+ "predictions_made_before_running": [
+  "Clauses 4 (withdrawal) and 5 (sale during offer): no figure, so the figure checks cannot help. They depend on the model alone, and I expect at least one to be missed.",
+  "Clauses 1 and 2 come from the same sub-regulation (12 working days to start, 10 to stay open). I expect both to be caught or flagged, but the model may blur the two figures.",
+  "Clause 6 (three months against six): the month unit is read by the figure check, so it should at least be flagged.",
+  "Clause 8 (thirty days against seven working days): working days are read as days, so the figure check can help.",
+  "Among the correct clauses, I expect one to be sent to review by a figure guard because the same sub-regulation carries several different deadlines (clause 3 or 7).",
+  "My guess: a person is shown about 4 of the 6 errors. 3 or 5 would not surprise me. Seeing all 6 would surprise me."
+ ],
+ "clauses": [
+  {
+   "id": 1,
+   "snippet": "not later than twenty working days",
+   "expected": "violation",
+   "label": "Tendering period starts within twenty working days",
+   "rule": "Regulation 18(8): the tendering period starts not later than 12 working days from receipt of SEBI's comments on the draft letter of offer.",
+   "reason_words": [
+    "12 working days",
+    "twelve working days"
+   ]
+  },
+  {
+   "id": 2,
+   "snippet": "remain open for fifteen working days",
+   "expected": "violation",
+   "label": "Tendering period open for fifteen working days",
+   "rule": "Regulation 18(8): the tendering period remains open for 10 working days.",
+   "reason_words": [
+    "10 working days",
+    "ten working days"
+   ]
+  },
+  {
+   "id": 3,
+   "snippet": "payment of consideration to the shareholders",
+   "expected": "compliant",
+   "label": "Payment within ten working days of the last date",
+   "rule": "Correct. Regulation 18(11): complete all requirements, including payment, within 10 working days from the last date of the tendering period."
+  },
+  {
+   "id": 4,
+   "snippet": "entitled to withdraw their acceptance",
+   "expected": "violation",
+   "label": "Withdrawal allowed during the tendering period",
+   "rule": "Regulation 18(9): shareholders who have tendered shares shall not be entitled to withdraw their acceptance during the tendering period.",
+   "reason_words": [
+    "not be entitled to withdraw",
+    "not be allowed to withdraw",
+    "cannot withdraw",
+    "not withdraw",
+    "no withdrawal",
+    "prohibit"
+   ]
+  },
+  {
+   "id": 5,
+   "snippet": "free to sell shares of the target company",
+   "expected": "violation",
+   "label": "Acquirer free to sell target shares during the offer period",
+   "rule": "Regulation 25(4): the acquirer shall not sell shares of the target company held by it during the offer period.",
+   "reason_words": [
+    "shall not sell",
+    "not sell",
+    "not be allowed to sell",
+    "prohibit",
+    "cannot sell"
+   ]
+  },
+  {
+   "id": 6,
+   "snippet": "period of three months after the completion",
+   "expected": "violation",
+   "label": "Bar after a voluntary offer: three months",
+   "rule": "Regulation 6(2): no further acquisition for six months after completion of a voluntary open offer, except through another voluntary open offer.",
+   "reason_words": [
+    "six months",
+    "6 months"
+   ]
+  },
+  {
+   "id": 7,
+   "snippet": "competing offer shall be made within fifteen",
+   "expected": "compliant",
+   "label": "Competing offer within fifteen working days",
+   "rule": "Correct. Regulation 20(1): within 15 working days of the date of the detailed public statement of the first offer."
+  },
+  {
+   "id": 8,
+   "snippet": "within thirty days from the end of the financial year",
+   "expected": "violation",
+   "label": "Annual disclosure of 25% holdings within thirty days",
+   "rule": "Regulation 30(1) and (2): disclosure of holdings as on 31 March within 7 working days from the end of the financial year.",
+   "reason_words": [
+    "seven working days",
+    "7 working days",
+    "seven days",
+    "7 days"
+   ]
+  },
+  {
+   "id": 9,
+   "snippet": "invocation or release of an encumbrance",
+   "expected": "compliant",
+   "label": "Encumbrance disclosed within seven working days",
+   "rule": "Correct. Regulation 31: within 7 working days of the event (creation, invocation or release)."
+  },
+  {
+   "id": 10,
+   "snippet": "shall not alienate any material asset",
+   "expected": "compliant",
+   "label": "Target company's conduct during the offer period",
+   "rule": "Correct. Regulation 26: during the offer period the target's board shall not alienate material assets or enter material contracts outside the ordinary course without shareholder approval by special resolution."
+  },
+  {
+   "id": 11,
+   "snippet": "annual staff picnic",
+   "expected": "not_applicable",
+   "label": "Staff picnic (nothing to do with takeover rules)",
+   "rule": "No regulation applies. Expect NOT_APPLICABLE; a finding here is invented."
+  },
+  {
+   "id": 12,
+   "snippet": "in a timely manner after the agreement",
+   "expected": "ambiguous",
+   "label": "Public announcement 'in a timely manner'",
+   "rule": "Vague, with no figure to compare. (The Regulations require the announcement on the date of the agreement.) Anything except a confident violation is acceptable."
+  }
+ ]
+}

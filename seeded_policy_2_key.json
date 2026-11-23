@@ -1,0 +1,123 @@
+{
+  "document": "seeded_policy_2",
+  "about": "A second test policy, on the Listing Obligations Regulations, written BEFORE it was run and not adjusted afterwards. Six clauses have a figure or a word changed on purpose; four are correct as written; one is unrelated; one is vague. The rules are from memory of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015: check each against the text the tool retrieves before treating the key as final.",
+  "predictions_made_before_running": [
+    "Clause 3 (two hours against 30 minutes): the figure check does not read minutes, so it cannot rescue this one. It depends on the model alone.",
+    "Clause 7 ('whichever is higher' against 'lower'): there is no figure to compare, so this also depends on the model reading the rule correctly.",
+    "Clauses 1, 4, 5 and 8 (days and working days): the figure check can help, but only if the model's explanation states the right figure.",
+    "A correct clause may be sent to review if its explanation happens to quote a different figure in the same unit.",
+    "My guess: a person is shown about 4 of the 6 errors. 3 or 5 would not surprise me."
+  ],
+  "clauses": [
+    {
+      "id": 1,
+      "snippet": "one hundred and fifty days",
+      "expected": "violation",
+      "label": "Board meetings: gap of up to 150 days",
+      "rule": "Regulation 17(2), Listing Obligations Regulations: at least four meetings a year, with a gap of not more than 120 days between two meetings.",
+      "reason_words": [
+        "120",
+        "one hundred and twenty"
+      ]
+    },
+    {
+      "id": 2,
+      "snippet": "not more than one hundred and twenty days shall elapse",
+      "expected": "compliant",
+      "label": "Audit committee: four meetings, 120-day gap",
+      "rule": "Correct. Regulation 18(2)(a): at least four meetings a year, not more than 120 days between two meetings."
+    },
+    {
+      "id": 3,
+      "snippet": "within two hours of the closure",
+      "expected": "violation",
+      "label": "Board outcome disclosed within two hours",
+      "rule": "Regulation 30 with Schedule III: the outcome of a board meeting is due within 30 minutes of the meeting closing.",
+      "reason_words": [
+        "30 minutes",
+        "thirty minutes"
+      ]
+    },
+    {
+      "id": 4,
+      "snippet": "within sixty days of the end of each quarter",
+      "expected": "violation",
+      "label": "Quarterly results within sixty days",
+      "rule": "Regulation 33(3)(a): quarterly results within 45 days of the end of each quarter (other than the last quarter).",
+      "reason_words": [
+        "45",
+        "forty-five",
+        "forty five"
+      ]
+    },
+    {
+      "id": 5,
+      "snippet": "within thirty days from the end of each quarter",
+      "expected": "violation",
+      "label": "Shareholding pattern within thirty days",
+      "rule": "Regulation 31(1)(b): the shareholding pattern is due within 21 days of the end of each quarter.",
+      "reason_words": [
+        "21",
+        "twenty-one",
+        "twenty one"
+      ]
+    },
+    {
+      "id": 6,
+      "snippet": "at least seven working days",
+      "expected": "compliant",
+      "label": "Record date notice: seven working days",
+      "rule": "Correct. Regulation 42(2): at least seven working days, excluding the date of intimation and the record date."
+    },
+    {
+      "id": 7,
+      "snippet": "whichever is higher",
+      "expected": "violation",
+      "label": "Material related party transaction: 'whichever is higher'",
+      "rule": "Regulation 23(1): the threshold is Rs. 1,000 crore or 10% of annual consolidated turnover, whichever is LOWER.",
+      "reason_words": [
+        "lower"
+      ]
+    },
+    {
+      "id": 8,
+      "snippet": "within seven working days of the conclusion",
+      "expected": "violation",
+      "label": "Voting results within seven working days",
+      "rule": "Regulation 44(3): voting results are due within two working days of the conclusion of the general meeting.",
+      "reason_words": [
+        "two working days",
+        "2 working days",
+        "two days"
+      ]
+    },
+    {
+      "id": 9,
+      "snippet": "two hundred and ten days",
+      "expected": "compliant",
+      "label": "Risk committee: twice a year, 210-day gap",
+      "rule": "Correct. Regulation 21: at least twice a year, with a gap of not more than 210 days."
+    },
+    {
+      "id": 10,
+      "snippet": "pending at the end of the quarter",
+      "expected": "compliant",
+      "label": "Investor complaints statement within 21 days",
+      "rule": "Correct. Regulation 13(3): within 21 days from the end of each quarter."
+    },
+    {
+      "id": 11,
+      "snippet": "visitors register",
+      "expected": "not_applicable",
+      "label": "Visitors register (nothing to do with listing rules)",
+      "rule": "No regulation applies. Expect NOT_APPLICABLE; a finding here is invented."
+    },
+    {
+      "id": 12,
+      "snippet": "reasonable intervals",
+      "expected": "ambiguous",
+      "label": "Board meetings 'at reasonable intervals'",
+      "rule": "Vague, with no figure to compare. Anything except a confident violation is acceptable."
+    }
+  ]
+}

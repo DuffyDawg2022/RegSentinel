@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Data that is rebuilt by the scripts (large)
+chroma_db/
+downloads/
+sebi_chunks.jsonl
+sebi_train_pairs.jsonl
+sebi_download_log.csv
+finetuned-*/
+models/
+
+# Local app data (findings from test runs)
+regsentinel.db
+uploads/
+
+# Secrets
+.env
+*.key

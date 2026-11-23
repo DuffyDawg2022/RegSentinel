@@ -1,0 +1,4 @@
+sentence-transformers>=3.0
+datasets>=2.14
+accelerate>=1.1.0
+torch>=2.0

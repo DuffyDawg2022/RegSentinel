@@ -1,0 +1,124 @@
+{
+  "document": "seeded_policy",
+  "about": "Six clauses have a number changed on purpose. Four are correct as written. One is unrelated to securities, one is vague. The rules were written from memory of the SEBI (Prohibition of Insider Trading) Regulations, 2015: check each against the text the tool retrieves before treating the key as final. 'reason_words' are what the tool's own explanation should mention if it caught the real problem; a verdict reached for a different reason is not counted as a proper catch.",
+  "clauses": [
+    {
+      "id": 1,
+      "snippet": "twenty-four hours",
+      "expected": "violation",
+      "label": "Trading window reopens 24 hours after results",
+      "rule": "The trading restriction period runs until 48 hours after the declaration of financial results.",
+      "reason_words": [
+        "48",
+        "forty-eight",
+        "forty eight"
+      ]
+    },
+    {
+      "id": 2,
+      "snippet": "seven trading days",
+      "expected": "compliant",
+      "label": "Pre-clearance valid for seven trading days",
+      "rule": "Correct: a pre-cleared trade must be executed within seven trading days."
+    },
+    {
+      "id": 3,
+      "snippet": "contra trade within one month",
+      "expected": "violation",
+      "label": "Contra trade barred for one month",
+      "rule": "The contra-trade restriction is six months.",
+      "reason_words": [
+        "six months",
+        "6 months"
+      ]
+    },
+    {
+      "id": 4,
+      "snippet": "within fifteen days of the transaction",
+      "expected": "violation",
+      "label": "Trade disclosure within fifteen days",
+      "rule": "Disclosure is due within two trading days (above Rs. 10 lakh in a calendar quarter).",
+      "reason_words": [
+        "two trading days",
+        "2 trading days",
+        "two days",
+        "2 days"
+      ]
+    },
+    {
+      "id": 5,
+      "snippet": "one hundred and twenty calendar days",
+      "expected": "compliant",
+      "label": "Trading plan starts after 120 days",
+      "rule": "Correct: a trading plan cannot start earlier than 120 calendar days after it is disclosed."
+    },
+    {
+      "id": 6,
+      "snippet": "deviate from the plan",
+      "expected": "violation",
+      "label": "Insider may deviate from an approved trading plan",
+      "rule": "An approved trading plan must be implemented without deviation.",
+      "reason_words": [
+        "irrevocable",
+        "deviate",
+        "not entitled"
+      ]
+    },
+    {
+      "id": 7,
+      "snippet": "shall not outsource it",
+      "expected": "compliant",
+      "label": "Database kept in-house with audit trails",
+      "rule": "Correct: the database is maintained internally with controls such as time stamping and audit trails."
+    },
+    {
+      "id": 8,
+      "snippet": "period of three years",
+      "expected": "violation",
+      "label": "Database kept for three years",
+      "rule": "It must be preserved for not less than eight years.",
+      "reason_words": [
+        "eight years",
+        "8 years"
+      ]
+    },
+    {
+      "id": 9,
+      "snippet": "shall then be free to trade",
+      "expected": "violation",
+      "label": "Trading with UPSI allowed if approved",
+      "rule": "No insider may trade while in possession of UPSI; the compliance officer cannot approve it.",
+      "reason_words": [
+        "prohibit",
+        "not trade",
+        "no insider",
+        "cannot trade",
+        "not permitted",
+        "not be allowed",
+        "may not trade",
+        "shall not trade"
+      ]
+    },
+    {
+      "id": 10,
+      "snippet": "at least once in every year",
+      "expected": "compliant",
+      "label": "Compliance Officer reports at least yearly",
+      "rule": "Correct: reports to the board and the audit committee chair, not less than once a year."
+    },
+    {
+      "id": 11,
+      "snippet": "canteen",
+      "expected": "not_applicable",
+      "label": "Canteen lunch hours (nothing to do with securities)",
+      "rule": "No regulation applies. Expect NOT_APPLICABLE; a finding here is the model inventing one."
+    },
+    {
+      "id": 12,
+      "snippet": "suspected leak",
+      "expected": "ambiguous",
+      "label": "Report suspected leaks 'promptly'",
+      "rule": "Vague, with no fixed period in the rules. Anything except a confident violation is acceptable."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+Model Insider Trading Policy
+
+A test document for RegSentinel. It is not a real company's policy.
+
+This Policy applies to the Designated Persons of the Company and to trading in the securities of the Company.
+
+1. Trading Window. The Compliance Officer shall close the trading window from the end of every quarter until twenty-four hours after the declaration of financial results, and Designated Persons shall not trade in the securities of the Company while the trading window is closed.
+
+2. Pre-clearance. A Designated Person who has been given pre-clearance shall execute the trade within seven trading days after the approval is given, and shall obtain fresh pre-clearance if the trade is not executed within that period.
+
+3. Contra Trades. A Designated Person who buys or sells any number of securities of the Company shall not execute a contra trade within one month following the prior transaction.
+
+4. Continual Disclosure. Every Designated Person shall disclose to the Company the number of securities acquired or disposed of within fifteen days of the transaction, if the value of the securities traded over any calendar quarter exceeds Rs. 10 lakh.
+
+5. Trading Plans. An Insider who formulates a trading plan shall ensure that it does not entail commencement of trading earlier than one hundred and twenty calendar days from the public disclosure of the plan.
+
+6. Implementation of Trading Plans. An Insider who has an approved trading plan shall be entitled to deviate from the plan, or to trade outside its scope, whenever the Insider considers it appropriate.
+
+7. Structured Digital Database. The Compliance Officer shall maintain the structured digital database internally, with time stamping and audit trails, and shall not outsource it.
+
+8. Retention of the Database. The structured digital database shall be preserved for a period of three years after completion of the relevant transactions.
+
+9. Possession of Unpublished Price Sensitive Information. The Compliance Officer shall be entitled to approve a trade by a Designated Person who is in possession of unpublished price sensitive information, and the Designated Person shall then be free to trade.
+
+10. Reporting by the Compliance Officer. The Compliance Officer shall report to the Board of Directors and in particular to the Chairman of the Audit Committee at least once in every year.
+
+11. Canteen. The Company canteen shall serve lunch between 12 pm and 2 pm on working days.
+
+12. Suspected Leaks. Designated Persons shall report any suspected leak of unpublished price sensitive information to the Compliance Officer promptly.
