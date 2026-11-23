@@ -34,13 +34,27 @@ Guide: Dr. Anusha Pai.
 
 You need Python 3.10+ and [Ollama](https://ollama.com).
 
+**1. Get the code.** On this page click **Code, then Download ZIP**, and unzip it.
+
+**2. Get the knowledge base.** The search indexes are too big for GitHub, so they are shared as one zip:
+
+[Download the knowledge base (Google Drive)](https://drive.google.com/file/d/1QwVeLG-oS1NaBoDmj4dRuYEO0qh-7BBt/view?usp=sharing)
+
+Google may say it cannot scan the file for viruses. Click **Download anyway**. Unzip it, and copy everything inside it into the project folder, next to `sebi_api.py`. You should then see `chroma_db`, `bm25_index.pkl` and `sebi_chunks.jsonl` (and a `models` folder, if the zip has one) in the same place as the `.py` files.
+
+**3. Check the search model.** Open `sebi_config.py` and look at the `EMBED_MODEL` line. It must be the model the index was built with. If it is wrong, the app still runs but searches badly and shows no error.
+
+**4. Install the packages and the AI model.**
+
 ```bash
 pip install -r requirements.txt
 pip install -r requirements-app.txt
 ollama pull qwen2.5:7b
 ```
 
-Phase 1 needs more packages (`requirements-step2.txt`, `requirements-step3.txt`, `requirements-finetune.txt`) and Google Chrome for the scraper. The downloaded PDFs, chunks and indexes are not stored in this repo because they are large. Run the Phase 1 scripts in order to rebuild them.
+The first run needs internet once, to download the BGE re-ranker. The qwen model is a few GB, and the computer needs about 8 GB of free RAM.
+
+Phase 1 (rebuilding everything from scratch) needs `requirements-step2.txt`, `requirements-step3.txt`, `requirements-finetune.txt` and Google Chrome for the scraper. You do not need it to run the app.
 
 ## Run
 
